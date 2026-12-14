@@ -46,6 +46,8 @@ export const metadata: Metadata = {
     "Residential deep cleaning in Whitefield",
     "Carpet cleaning services in Bangalore",
     "Gardening services in Whitefield",
+    "Aastik Facility Management Services Chittoor",
+    "Facility management services Whitefield Bangalore Andhra Pradesh",
   ],
   alternates: {
     canonical: "/",

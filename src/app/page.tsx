@@ -10,6 +10,7 @@ import { RepresentativeSection } from "@/components/RepresentativeSection";
 import { EnquiryFormSection } from "@/components/EnquiryFormSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactSection } from "@/components/ContactSection";
+import { OurLocationsSection } from "@/components/OurLocationsSection";
 
 export const metadata: Metadata = {
   title: "Aastik Facility Management Services | Whitefield, Bangalore",
@@ -34,6 +35,7 @@ export default function HomePage() {
       <EnquiryFormSection />
       <FaqSection />
       <ContactSection />
+      <OurLocationsSection />
     </>
   );
 }

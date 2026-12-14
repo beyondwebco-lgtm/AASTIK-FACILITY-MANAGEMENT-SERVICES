@@ -1,3 +1,62 @@
+export interface BusinessLocation {
+  id: string;
+  label: string;
+  badge: string;
+  cityState: string;
+  address: string;
+  isPrimary: boolean;
+  mapsEmbedUrl: string;
+  mapsDirectionsUrl: string;
+  mapsSearchUrl: string;
+}
+
+const BENGALURU_ADDRESS =
+  "#254, Near Shiva Temple, Ambedkar Nagar, 7th Cross, Whitefield, Bangalore – 560066, Karnataka, India.";
+const BENGALURU_QUERY =
+  "#254, Near Shiva Temple, Ambedkar Nagar, 7th Cross, Whitefield, Bangalore - 560066, Karnataka, India";
+
+const CHITTOOR_ADDRESS =
+  "#5-55, Badugumakulapalli, Kenamakulapalle, Chittoor, Andhra Pradesh – 517423, India.";
+const CHITTOOR_QUERY =
+  "#5-55, Badugumakulapalli, Kenamakulapalle, Chittoor, Andhra Pradesh - 517423, India";
+
+export const BUSINESS_LOCATIONS: BusinessLocation[] = [
+  {
+    id: "bengaluru",
+    label: "Location 01 — Bengaluru, Karnataka",
+    badge: "Primary Location",
+    cityState: "Bengaluru, Karnataka",
+    address: BENGALURU_ADDRESS,
+    isPrimary: true,
+    mapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+      BENGALURU_QUERY
+    )}&t=&z=15&ie=UTF8&iwloc=&output=embed`,
+    mapsDirectionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+      BENGALURU_QUERY
+    )}`,
+    mapsSearchUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      BENGALURU_QUERY
+    )}`,
+  },
+  {
+    id: "chittoor",
+    label: "Location 02 — Chittoor, Andhra Pradesh",
+    badge: "Additional Location",
+    cityState: "Chittoor, Andhra Pradesh",
+    address: CHITTOOR_ADDRESS,
+    isPrimary: false,
+    mapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+      CHITTOOR_QUERY
+    )}&t=&z=15&ie=UTF8&iwloc=&output=embed`,
+    mapsDirectionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+      CHITTOOR_QUERY
+    )}`,
+    mapsSearchUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      CHITTOOR_QUERY
+    )}`,
+  },
+];
+
 export const SITE_CONFIG = {
   businessName: "Aastik Facility Management Services",
   brandName: "ASK",
@@ -9,13 +68,13 @@ export const SITE_CONFIG = {
   whatsappHref: "https://wa.me/917204651881",
   email: "achariramesh150@gmail.com",
   emailHref: "mailto:achariramesh150@gmail.com",
-  addressFull:
-    "#254, Near Shiva Temple, Ambedkar Nagar, 7th Cross, Whitefield, Bangalore – 560066, Karnataka, India.",
+  addressFull: BENGALURU_ADDRESS,
   addressShort:
     "#254, Near Shiva Temple, Ambedkar Nagar, 7th Cross, Whitefield, Bangalore – 560066.",
+  additionalAddressFull: CHITTOOR_ADDRESS,
   locationShort: "Whitefield, Bengaluru",
-  mapsSearchUrl:
-    "https://www.google.com/maps/search/?api=1&query=%23254%2C+Near+Shiva+Temple%2C+Ambedkar+Nagar%2C+7th+Cross%2C+Whitefield%2C+Bangalore+560066%2C+Karnataka%2C+India",
+  mapsSearchUrl: BUSINESS_LOCATIONS[0].mapsSearchUrl,
+  mapsDirectionsUrl: BUSINESS_LOCATIONS[0].mapsDirectionsUrl,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://aastikfacilitymanagement.com",
   designedBy: "Beyond Webco",
 } as const;

@@ -174,7 +174,26 @@ export function Footer() {
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E42]"
                   aria-hidden="true"
                 />
-                <span className="leading-relaxed">{SITE_CONFIG.addressFull}</span>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#F59E42]">
+                    Primary Location (Bengaluru)
+                  </p>
+                  <p className="leading-relaxed">{SITE_CONFIG.addressFull}</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5 text-slate-300">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#159CE4]"
+                  aria-hidden="true"
+                />
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#159CE4]">
+                    Additional Location (Chittoor)
+                  </p>
+                  <p className="leading-relaxed">
+                    {SITE_CONFIG.additionalAddressFull}
+                  </p>
+                </div>
               </li>
             </ul>
           </div>
