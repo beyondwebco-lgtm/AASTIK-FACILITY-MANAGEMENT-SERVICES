@@ -1,4 +1,5 @@
-import { Phone, MessageCircle, Mail, MapPin, UserCheck } from "lucide-react";
+import Image from "next/image";
+import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "./MotionPrimitives";
 
@@ -8,25 +9,36 @@ export function RepresentativeSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-lg shadow-slate-900/5">
           <div className="grid grid-cols-1 md:grid-cols-12">
-            {/* Reserved Space for Actual Representative Photograph */}
-            <div className="flex flex-col items-center justify-center bg-gradient-to-br from-[#071D3B] via-[#0B2D5C] to-[#0866C6] p-8 text-center text-white md:col-span-5 md:p-10">
-              <div className="relative flex h-44 w-44 flex-col items-center justify-center rounded-2xl border border-white/20 bg-white/10 backdrop-blur-xs shadow-inner">
-                <span className="font-heading text-4xl font-extrabold tracking-tight text-white">
-                  LRA
-                </span>
-                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#F59E42] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#071D3B]">
-                  <UserCheck className="h-3 w-3" aria-hidden="true" />
-                  Representative
-                </span>
+            {/* Representative Portrait */}
+            <div className="relative bg-gradient-to-br from-[#071D3B] via-[#0B2D5C] to-[#0866C6] md:col-span-5">
+              <div className="relative aspect-[3/4] w-full md:h-full md:aspect-auto md:min-h-[430px]">
+                <Image
+                  src="/images/representative-ramesh.webp"
+                  alt={`${SITE_CONFIG.contactPerson} — ${SITE_CONFIG.designation}, ${SITE_CONFIG.businessName}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 420px"
+                  className="object-cover object-top"
+                />
+                <div
+                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#071D3B]/90 via-[#071D3B]/45 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#071D3B]/75 px-4 py-3 text-white backdrop-blur-sm">
+                  <div>
+                    <p className="font-heading text-sm font-bold text-white">
+                      {SITE_CONFIG.contactPerson}
+                    </p>
+                    <p className="text-xs font-medium text-[#F59E42]">
+                      {SITE_CONFIG.designation}
+                    </p>
+                  </div>
+                  <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-[#16A34A] ring-2 ring-white/80" aria-hidden="true" />
+                </div>
               </div>
-              <p className="mt-5 text-xs leading-relaxed text-slate-200 max-w-xs">
-                Dedicated space reserved for the business representative&apos;s
-                official photograph.
-              </p>
             </div>
 
             {/* Representative Details */}
-            <div className="flex flex-col justify-center p-8 sm:p-10 md:col-span-7">
+            <div className="flex flex-col justify-center p-6 sm:p-10 md:col-span-7">
               <span className="inline-block w-fit rounded-full bg-[#0866C6]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0866C6]">
                 Direct Point of Contact
               </span>
@@ -53,12 +65,12 @@ export function RepresentativeSection() {
                 Whitefield and across Bengaluru.
               </p>
 
-              <div className="mt-6 space-y-2 text-sm text-slate-600">
+              <div className="mt-6 space-y-2.5 text-sm text-slate-600">
                 <div className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-[#0866C6]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#0866C6]" aria-hidden="true" />
                   <a
                     href={SITE_CONFIG.emailHref}
-                    className="font-medium text-[#142033] hover:text-[#0866C6]"
+                    className="break-all font-medium text-[#142033] hover:text-[#0866C6]"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -75,7 +87,7 @@ export function RepresentativeSection() {
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0866C6] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#071D3B]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0866C6] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#071D3B]"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>Call {SITE_CONFIG.phoneDisplay}</span>
@@ -84,7 +96,7 @@ export function RepresentativeSection() {
                   href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#15803D]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#15803D]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>WhatsApp Enquiry</span>
