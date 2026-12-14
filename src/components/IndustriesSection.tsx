@@ -20,7 +20,7 @@ export function IndustriesSection() {
           </p>
         </Reveal>
 
-        <StaggerGrid className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="mt-12 sm:mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
           {INDUSTRY_SEGMENTS.map((segment) => (
             <StaggerItem key={segment.title} className="flex">
               <div className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-[#159CE4]/50 hover:bg-white/10">

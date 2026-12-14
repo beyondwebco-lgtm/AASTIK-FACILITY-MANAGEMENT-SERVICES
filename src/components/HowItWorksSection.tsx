@@ -52,9 +52,9 @@ export function HowItWorksSection() {
                 key={item.step}
                 initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="relative flex flex-row items-start gap-5 lg:flex-col lg:items-center lg:text-center"
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex flex-row items-start gap-4 sm:gap-5 lg:flex-col lg:items-center lg:text-center"
               >
                 {/* Mobile Vertical Line */}
                 {idx < HOW_IT_WORKS.length - 1 && (

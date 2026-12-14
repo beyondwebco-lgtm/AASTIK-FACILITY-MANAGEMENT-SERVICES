@@ -38,14 +38,17 @@ export function FloatingContacts() {
       </div>
 
       {/* Mobile Fixed Bottom Action Bar */}
-      <div
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 py-2.5 shadow-[0_-8px_24px_-8px_rgba(7,29,59,0.16)] backdrop-blur-md sm:hidden"
+      <motion.div
+        initial={prefersReduced ? false : { y: 24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-8px_rgba(7,29,59,0.16)] backdrop-blur-md sm:hidden"
         aria-label="Mobile quick contact bar"
       >
         <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
           <a
             href={SITE_CONFIG.phoneHref}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0866C6] px-4 py-2.5 text-sm font-bold text-white shadow-xs active:scale-[0.99]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0866C6] px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-transform active:scale-[0.98]"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span>Call Now</span>
@@ -54,13 +57,13 @@ export function FloatingContacts() {
             href={SITE_CONFIG.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-sm font-bold text-white shadow-xs active:scale-[0.99]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-transform active:scale-[0.98]"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>WhatsApp</span>
           </a>
         </div>
-      </div>
+      </motion.div>
     </>
   );
 }

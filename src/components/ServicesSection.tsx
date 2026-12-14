@@ -30,8 +30,8 @@ export function ServicesSection({ showHeading = true }: ServicesSectionProps) {
 
         <StaggerGrid
           className={`${
-            showHeading ? "mt-14" : ""
-          } grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4`}
+            showHeading ? "mt-12 sm:mt-14" : ""
+          } grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4 xl:gap-7`}
         >
           {SERVICES.map((service) => (
             <StaggerItem key={service.slug} className="flex">
@@ -53,7 +53,7 @@ export function ServicesSection({ showHeading = true }: ServicesSectionProps) {
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5 xl:p-6">
                   <h3 className="font-heading text-lg font-bold leading-snug text-[#071D3B] transition-colors group-hover:text-[#0866C6]">
                     {service.title}
                   </h3>

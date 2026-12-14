@@ -14,7 +14,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#071D3B] text-slate-300 pb-20 sm:pb-0">
+    <footer className="bg-[#071D3B] text-slate-300 pb-24 sm:pb-0">
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1 — Brand logo and company description */}

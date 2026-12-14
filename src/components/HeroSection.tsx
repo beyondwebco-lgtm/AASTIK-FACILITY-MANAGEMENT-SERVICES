@@ -69,16 +69,16 @@ export function HeroSection() {
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-22 lg:px-8 lg:py-28 xl:py-32">
         <div className="max-w-3xl">
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 backdrop-blur-xs"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 backdrop-blur-xs sm:px-4"
           >
-            <span className="h-2 w-2 rounded-full bg-[#F59E42]" aria-hidden="true" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F59E42] sm:text-xs">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#F59E42]" aria-hidden="true" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#F59E42] sm:text-xs sm:tracking-[0.16em]">
               PROFESSIONAL FACILITY MANAGEMENT SOLUTIONS
             </span>
           </motion.div>
@@ -87,7 +87,7 @@ export function HeroSection() {
             initial={prefersReduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]"
+            className="mt-5 sm:mt-6 font-heading text-[1.85rem] font-extrabold leading-[1.14] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]"
           >
             Creating Cleaner, Safer &amp; Better-Managed Spaces.
           </motion.h1>
@@ -153,7 +153,7 @@ export function HeroSection() {
 
         {/* Slide Indicators */}
         <div
-          className="mt-8 flex items-center gap-2 lg:absolute lg:bottom-8 lg:right-8 lg:mt-0"
+          className="mt-6 flex items-center gap-1.5 lg:absolute lg:bottom-8 lg:right-8 lg:mt-0"
           role="tablist"
           aria-label="Hero showcase slides"
         >
@@ -165,12 +165,16 @@ export function HeroSection() {
               aria-selected={activeSlide === index}
               aria-label={`View slide ${index + 1}`}
               onClick={() => setActiveSlide(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                activeSlide === index
-                  ? "w-8 bg-[#F59E42]"
-                  : "w-2.5 bg-white/40 hover:bg-white/70"
-              }`}
-            />
+              className="flex h-9 items-center px-1 focus-visible:outline-none"
+            >
+              <span
+                className={`block h-2 rounded-full transition-all duration-300 ${
+                  activeSlide === index
+                    ? "w-8 bg-[#F59E42]"
+                    : "w-2.5 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

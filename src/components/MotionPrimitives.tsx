@@ -4,7 +4,14 @@ import { ReactNode } from "react";
 import { motion, MotionConfig, useReducedMotion, Variants } from "framer-motion";
 
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </MotionConfig>
+  );
 }
 
 interface RevealProps {
@@ -18,7 +25,7 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  yOffset = 20,
+  yOffset = 18,
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
@@ -30,8 +37,8 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -43,18 +50,18 @@ const staggerContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.07,
+      staggerChildren: 0.06,
     },
   },
 };
 
 const staggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.44,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -78,7 +85,7 @@ export function StaggerGrid({
       variants={staggerContainerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.04 }}
       className={className}
     >
       {children}

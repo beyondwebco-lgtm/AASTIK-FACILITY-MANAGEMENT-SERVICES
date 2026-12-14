@@ -160,20 +160,31 @@ export function GallerySection({ compact = false }: GallerySectionProps) {
                 </button>
               </div>
 
-              <div className="relative aspect-[4/3] max-h-[70vh] w-full bg-[#071D3B]">
-                <Image
-                  src={items[selectedIndex].image}
-                  alt={items[selectedIndex].alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 896px"
-                  className="object-contain"
-                />
+              <div className="relative aspect-[4/3] max-h-[65vh] sm:max-h-[70vh] w-full bg-[#071D3B]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={items[selectedIndex].id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="relative h-full w-full"
+                  >
+                    <Image
+                      src={items[selectedIndex].image}
+                      alt={items[selectedIndex].alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 896px"
+                      className="object-contain"
+                    />
+                  </motion.div>
+                </AnimatePresence>
 
                 <button
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-[#071D3B]/80 text-white ring-1 ring-white/20 transition-colors hover:bg-[#0866C6]"
+                  className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-[#071D3B]/80 text-white ring-1 ring-white/20 transition-all duration-200 hover:bg-[#0866C6] hover:scale-105"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -181,17 +192,37 @@ export function GallerySection({ compact = false }: GallerySectionProps) {
                   type="button"
                   onClick={showNext}
                   aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-[#071D3B]/80 text-white ring-1 ring-white/20 transition-colors hover:bg-[#0866C6]"
+                  className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-[#071D3B]/80 text-white ring-1 ring-white/20 transition-all duration-200 hover:bg-[#0866C6] hover:scale-105"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="flex flex-col gap-2 border-t border-white/10 px-5 py-3.5 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between">
-                <p>{items[selectedIndex].caption}</p>
-                <span className="shrink-0 font-semibold text-white">
-                  {selectedIndex + 1} / {items.length}
-                </span>
+              <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-3.5 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                <p className="leading-relaxed">{items[selectedIndex].caption}</p>
+                <div className="flex items-center justify-between gap-3 sm:justify-end">
+                  <div className="flex items-center gap-2 sm:hidden">
+                    <button
+                      type="button"
+                      onClick={showPrev}
+                      aria-label="Previous image"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={showNext}
+                      aria-label="Next image"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <span className="shrink-0 font-semibold text-white">
+                    {selectedIndex + 1} / {items.length}
+                  </span>
+                </div>
               </div>
             </motion.div>
           </motion.div>

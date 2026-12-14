@@ -18,11 +18,11 @@ export function BrandLogo({
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-3 group focus-visible:outline-none ${className}`}
+      className={`inline-flex min-w-0 items-center gap-2.5 sm:gap-3 group focus-visible:outline-none ${className}`}
       aria-label="Aastik Facility Management Services - Home"
     >
       <div
-        className={`relative flex h-11 w-15 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-[1.03] ${
+        className={`relative flex h-9 w-12 sm:h-11 sm:w-15 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
           variant === "light"
             ? "bg-white/95 px-1.5 py-1 shadow-sm ring-1 ring-white/20"
             : ""
@@ -38,15 +38,15 @@ export function BrandLogo({
         />
       </div>
 
-      <div className="flex flex-col leading-tight">
+      <div className="flex min-w-0 flex-col leading-tight">
         <span
-          className={`font-heading text-[15px] sm:text-base font-extrabold tracking-tight ${titleColor}`}
+          className={`font-heading text-sm sm:text-base font-extrabold tracking-tight ${titleColor}`}
         >
           AASTIK
         </span>
         {showSubtitle && (
           <span
-            className={`text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] ${subtitleColor}`}
+            className={`truncate text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.09em] sm:tracking-[0.14em] ${subtitleColor}`}
           >
             Facility Management Services
           </span>

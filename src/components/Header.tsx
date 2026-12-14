@@ -128,17 +128,17 @@ export function Header() {
 
       {/* Main Navigation Bar */}
       <div className="bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <BrandLogo variant="dark" />
+        <div className="mx-auto flex h-16 sm:h-18 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-6 lg:px-8">
+          <BrandLogo variant="dark" className="max-w-[calc(100%-3.25rem)] lg:max-w-none" />
 
           {/* Desktop Single-Line Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 xl:gap-2"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-2"
           >
             <Link
               href="/"
-              className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-lg px-2.5 xl:px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                 isActive("/")
                   ? "text-[#0866C6] bg-[#F4F8FC]"
                   : "text-[#142033] hover:text-[#0866C6] hover:bg-slate-50"
@@ -148,7 +148,7 @@ export function Header() {
             </Link>
             <Link
               href="/about"
-              className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-lg px-2.5 xl:px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                 isActive("/about")
                   ? "text-[#0866C6] bg-[#F4F8FC]"
                   : "text-[#142033] hover:text-[#0866C6] hover:bg-slate-50"
@@ -169,7 +169,7 @@ export function Header() {
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 xl:px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   isActive("/services")
                     ? "text-[#0866C6] bg-[#F4F8FC]"
                     : "text-[#142033] hover:text-[#0866C6] hover:bg-slate-50"
@@ -237,7 +237,7 @@ export function Header() {
 
             <Link
               href="/gallery"
-              className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-lg px-2.5 xl:px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                 isActive("/gallery")
                   ? "text-[#0866C6] bg-[#F4F8FC]"
                   : "text-[#142033] hover:text-[#0866C6] hover:bg-slate-50"
@@ -247,7 +247,7 @@ export function Header() {
             </Link>
             <Link
               href="/contact"
-              className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-lg px-2.5 xl:px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                 isActive("/contact")
                   ? "text-[#0866C6] bg-[#F4F8FC]"
                   : "text-[#142033] hover:text-[#0866C6] hover:bg-slate-50"
@@ -258,10 +258,10 @@ export function Header() {
           </nav>
 
           {/* Desktop CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <Link
               href={quoteHref}
-              className="hidden lg:inline-flex whitespace-nowrap items-center gap-2 rounded-xl bg-[#F59E42] px-5 py-2.5 text-sm font-bold text-[#071D3B] shadow-sm transition-all duration-200 hover:bg-[#e58d30] hover:shadow-md active:scale-[0.99]"
+              className="hidden lg:inline-flex whitespace-nowrap items-center gap-2 rounded-xl bg-[#F59E42] px-4 xl:px-5 py-2.5 text-sm font-bold text-[#071D3B] shadow-sm transition-all duration-200 hover:bg-[#e58d30] hover:shadow-md active:scale-[0.98]"
             >
               <span>Get a Free Quote</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -303,8 +303,8 @@ export function Header() {
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-white shadow-2xl lg:hidden"
+              transition={{ type: "spring", stiffness: 300, damping: 32, mass: 0.9 }}
+              className="fixed inset-y-0 right-0 z-50 flex w-[min(88vw,384px)] flex-col bg-white shadow-2xl lg:hidden"
             >
               <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                 <BrandLogo variant="dark" showSubtitle={false} />

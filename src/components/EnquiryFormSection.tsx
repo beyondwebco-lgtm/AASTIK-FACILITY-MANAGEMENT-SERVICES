@@ -237,7 +237,7 @@ export function EnquiryFormSection({
                     }}
                     placeholder="Enter your full name"
                     aria-invalid={Boolean(errors.fullName)}
-                    className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+                    className={`mt-1.5 min-h-[46px] w-full rounded-xl border px-4 py-3 text-base sm:text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
                       errors.fullName
                         ? "border-red-400 bg-red-50/40 focus:ring-red-200"
                         : "border-slate-200 bg-[#F4F8FC]/60 focus:border-[#0866C6] focus:bg-white focus:ring-[#159CE4]/25"
@@ -272,7 +272,7 @@ export function EnquiryFormSection({
                     }}
                     placeholder="+91 98XXXXXXXX"
                     aria-invalid={Boolean(errors.mobile)}
-                    className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+                    className={`mt-1.5 min-h-[46px] w-full rounded-xl border px-4 py-3 text-base sm:text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
                       errors.mobile
                         ? "border-red-400 bg-red-50/40 focus:ring-red-200"
                         : "border-slate-200 bg-[#F4F8FC]/60 focus:border-[#0866C6] focus:bg-white focus:ring-[#159CE4]/25"
@@ -309,7 +309,7 @@ export function EnquiryFormSection({
                     }}
                     placeholder="name@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+                    className={`mt-1.5 min-h-[46px] w-full rounded-xl border px-4 py-3 text-base sm:text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
                       errors.email
                         ? "border-red-400 bg-red-50/40 focus:ring-red-200"
                         : "border-slate-200 bg-[#F4F8FC]/60 focus:border-[#0866C6] focus:bg-white focus:ring-[#159CE4]/25"
@@ -340,7 +340,7 @@ export function EnquiryFormSection({
                       clearError("service");
                     }}
                     aria-invalid={Boolean(errors.service)}
-                    className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#142033] transition-colors focus:outline-none focus:ring-2 ${
+                    className={`mt-1.5 min-h-[46px] w-full rounded-xl border px-4 py-3 text-base sm:text-sm text-[#142033] transition-colors focus:outline-none focus:ring-2 ${
                       errors.service
                         ? "border-red-400 bg-red-50/40 focus:ring-red-200"
                         : "border-slate-200 bg-[#F4F8FC]/60 focus:border-[#0866C6] focus:bg-white focus:ring-[#159CE4]/25"
@@ -378,7 +378,7 @@ export function EnquiryFormSection({
                       clearError("propertyType");
                     }}
                     aria-invalid={Boolean(errors.propertyType)}
-                    className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#142033] transition-colors focus:outline-none focus:ring-2 ${
+                    className={`mt-1.5 min-h-[46px] w-full rounded-xl border px-4 py-3 text-base sm:text-sm text-[#142033] transition-colors focus:outline-none focus:ring-2 ${
                       errors.propertyType
                         ? "border-red-400 bg-red-50/40 focus:ring-red-200"
                         : "border-slate-200 bg-[#F4F8FC]/60 focus:border-[#0866C6] focus:bg-white focus:ring-[#159CE4]/25"
@@ -418,7 +418,7 @@ export function EnquiryFormSection({
                     }}
                     placeholder="e.g., Whitefield, Bengaluru"
                     aria-invalid={Boolean(errors.propertyLocation)}
-                    className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+                    className={`mt-1.5 min-h-[46px] w-full rounded-xl border px-4 py-3 text-base sm:text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
                       errors.propertyLocation
                         ? "border-red-400 bg-red-50/40 focus:ring-red-200"
                         : "border-slate-200 bg-[#F4F8FC]/60 focus:border-[#0866C6] focus:bg-white focus:ring-[#159CE4]/25"
@@ -447,7 +447,7 @@ export function EnquiryFormSection({
                     value={form.notes}
                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                     placeholder="Share approximate area, number of units/floors, preferred schedule or multiple services needed..."
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F4F8FC]/60 px-4 py-3 text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:border-[#0866C6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#159CE4]/25"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F4F8FC]/60 px-4 py-3 text-base sm:text-sm text-[#142033] placeholder:text-slate-400 transition-colors focus:border-[#0866C6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#159CE4]/25"
                   />
                 </div>
               </div>
